@@ -1,4 +1,5 @@
 import './style.css'
+import './holiday'
 import heroImage from './assets/images/hero-production.jpg'
 import aboutImage from './assets/images/about-logistics-control-room.jpg'
 import networkImage from './assets/images/network-route-blue-hour.jpg'

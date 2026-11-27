@@ -1,5 +1,6 @@
 import './style.css'
 import './pages.css'
+import './holiday'
 import aboutImage from './assets/images/trevola-loading-production.jpg'
 import aboutPlanningImage from './assets/images/about-route-planning.jpg'
 import fleetImage from './assets/images/fleet-warehouse-production.jpg'
@@ -195,7 +196,8 @@ function setupForm(app: HTMLElement) {
       const response=await fetch('/api/request-quote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))})
       const result=await response.json().catch(()=>({})) as {error?:string}
       status.textContent=response.ok?copy.quote.success:result.error==='email_not_configured'?copy.quote.notConfigured:copy.quote.genericError
-      status.toggleAttribute('data-state',!response.ok)
+      if(response.ok)status.removeAttribute('data-state')
+      else status.setAttribute('data-state','error')
       if(response.ok){const clientType=form.elements.namedItem('clientType');trackQuoteSuccess(clientType instanceof HTMLSelectElement?clientType.value:undefined);form.reset()}
     } catch {status.textContent=copy.quote.genericError;status.setAttribute('data-state','error')}
     finally{form.classList.remove('is-submitting');button.disabled=false;button.removeAttribute('aria-busy');status.hidden=false;status.focus()}

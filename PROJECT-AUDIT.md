@@ -1,5 +1,12 @@
 # Revisão do website Trevola Logistics
 
+## Atualização sazonal e correção de formulário — 27 de novembro de 2026
+
+- Adicionado um banner festivo traduzido para inglês, português, francês, alemão, russo e ucraniano, uma grinalda com luzes no cabeçalho, neve e luz quente nos banners principais. O efeito funciona de 20 de novembro a 10 de janeiro e respeita `prefers-reduced-motion`.
+- Corrigido o estado de erro do formulário: agora define `data-state="error"`, que ativa a apresentação de erro prevista no CSS.
+- Validação: TypeScript, Vite e pós-build concluídos; foram geradas 90 páginas em seis idiomas e 78 URLs indexáveis no sitemap. Cada URL indexável tem ficheiro local e canonical correspondente.
+- As alterações estão numa cópia isolada baseada no ramo atualizado `origin/main`; não foram publicadas em produção.
+
 ## Auditoria final — 15/10/2026
 
 - Build de produção concluído sem erros. Foram verificadas 90 páginas localizadas (15 páginas × 6 idiomas), 90 URLs únicas no sitemap e 106 documentos HTML no total, incluindo páginas de compatibilidade e erro 404. As páginas esperadas, títulos, descrições, idiomas, alternates e assets locais estão presentes; não foram detetados destinos duplicados no sitemap.

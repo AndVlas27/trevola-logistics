@@ -180,3 +180,5 @@
   .page-hero--services { background-position: center 28%; }
   .page-hero--fleet { min-height: 420px; background-position: center 52%; }
 }
+
+.holiday-season .page-hero-shade { background-image: radial-gradient(circle at 83% 20%, rgba(217,182,94,.2), transparent 22%), linear-gradient(90deg, rgba(6,20,29,.91), rgba(7,23,33,.72) 48%, rgba(9,28,39,.26)), linear-gradient(0deg, rgba(5,18,26,.38), transparent 55%); }
