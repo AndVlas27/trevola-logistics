@@ -1,5 +1,15 @@
 # Revisão do website Trevola Logistics
 
+## Auditoria completa de seguimento — 5 de dezembro de 2026
+
+- Reauditados o código e a build de produção: 90 páginas localizadas em seis idiomas, 106 ficheiros HTML no total e 78 URLs indexáveis únicas no sitemap. Todas as URLs do sitemap têm ficheiro gerado; não foram encontrados campos SEO em falta, canonicals inconsistentes, links locais quebrados ou erros de JSON-LD.
+- TypeScript, Vite e o pós-build concluíram sem erros. A compilação foi corrigida para escrever o sitemap gerado apenas em `dist/`, sem alterar a cópia fonte em `public/`.
+- O ano do cumprimento sazonal é agora calculado pelo calendário: a faixa de novembro/dezembro usa o próximo ano e a faixa de janeiro usa o ano atual.
+- Foram testados sem enviar emails: método (405), origem externa (403), tipo de conteúdo (415), JSON inválido (400), honeypot (202), pedido acima do limite (413) e endpoint sem credenciais (503).
+- Em produção foram abertos os inícios em seis idiomas e páginas de orçamento, contacto, camiões, carrinhas, minitrucks e termos. O formulário vazio marca os nove campos obrigatórios e não envia a solicitação. Os endereços legados `/`, `/index.html`, `/contact.html` e `/services.html` redirecionam para os destinos localizados esperados.
+- Os redirecionamentos são intencionais e as páginas Carreiras/Notícias continuam fora do índice enquanto não tiverem conteúdo próprio. O estado `Descoberta, atualmente não indexada` de URLs ainda não rastreadas depende de nova visita do Google; o sitemap e as ligações internas estão presentes, mas o código não pode obrigar o Google a indexar nem concluir a revalidação no Search Console.
+- A entrega real do formulário não foi testada para evitar enviar uma cotação de teste à caixa da empresa. A veracidade final dos dados empresariais e textos legais deve ser confirmada pela empresa.
+
 ## Atualização sazonal e correção de formulário — 27 de novembro de 2026
 
 - Adicionado um banner festivo traduzido para inglês, português, francês, alemão, russo e ucraniano, uma grinalda com luzes no cabeçalho, neve e luz quente nos banners principais. O efeito funciona de 20 de novembro a 10 de janeiro e respeita `prefers-reduced-motion`.

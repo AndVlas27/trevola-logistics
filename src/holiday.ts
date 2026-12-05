@@ -5,30 +5,31 @@ const day = now.getDate()
 // Show the seasonal treatment from late November through 10 January.
 if ((month === 10 && day >= 20) || month === 11 || (month === 0 && day <= 10)) {
   document.documentElement.classList.add('holiday-season')
+  const greetingYear = month === 0 ? now.getFullYear() : now.getFullYear() + 1
 
   const greetings: Record<string, { title: string; message: string }> = {
     en: {
-      title: 'Happy New Year 2027',
+      title: 'Happy New Year {year}',
       message: 'To our clients: may the New Year bring growth, prosperity and new opportunities. Thank you for trusting Trevola Logistics.',
     },
     pt: {
-      title: 'Feliz Ano Novo 2027',
+      title: 'Feliz Ano Novo {year}',
       message: 'Aos nossos clientes: que o novo ano traga crescimento, prosperidade e novas oportunidades. Obrigado pela confiança na Trevola Logistics.',
     },
     fr: {
-      title: 'Bonne année 2027',
+      title: 'Bonne année {year}',
       message: 'À nos clients : que la nouvelle année vous apporte croissance, réussite et nouvelles opportunités. Merci de faire confiance à Trevola Logistics.',
     },
     de: {
-      title: 'Frohes neues Jahr 2027',
+      title: 'Frohes neues Jahr {year}',
       message: 'An unsere Kunden: Möge das neue Jahr Wachstum, Erfolg und neue Chancen bringen. Danke für Ihr Vertrauen in Trevola Logistics.',
     },
     ru: {
-      title: 'С Новым 2027 годом!',
+      title: 'С Новым {year} годом!',
       message: 'Нашим клиентам: пусть новый год принесёт рост, благополучие и новые возможности. Спасибо за доверие к Trevola Logistics.',
     },
     uk: {
-      title: 'З Новим 2027 роком!',
+      title: 'З Новим {year} роком!',
       message: 'Нашим клієнтам: нехай новий рік принесе зростання, добробут і нові можливості. Дякуємо за довіру до Trevola Logistics.',
     },
   }
@@ -48,7 +49,7 @@ if ((month === 10 && day >= 20) || month === 11 || (month === 0 && day <= 10)) {
   leftStar.className = 'holiday-sparkle'
   rightStar.className = 'holiday-sparkle'
   leftStar.textContent = '✦'
-  title.textContent = greetings[language]?.title || greetings.en.title
+  title.textContent = (greetings[language]?.title || greetings.en.title).replace('{year}', String(greetingYear))
   message.textContent = greetings[language]?.message || greetings.en.message
   rightStar.textContent = '✦'
   copy.append(title, message)
