@@ -23,11 +23,18 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { min-width: 320px; margin: 0; overflow-x: hidden; }
-.holiday-banner { position: relative; z-index: 32; min-height: 34px; display: flex; justify-content: center; align-items: center; gap: 15px; padding: 6px 16px; color: #fff7df; background: linear-gradient(100deg, #0d352b, #174b3c 48%, #0d352b); border-bottom: 1px solid rgba(216,183,104,.72); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-align: center; }
-.holiday-banner span:first-child, .holiday-banner span:last-child { color: #e3c36d; font-size: 13px; }
-.holiday-season body::after { content: ""; position: fixed; z-index: 31; inset: 0; pointer-events: none; opacity: .44; background-image: radial-gradient(circle, #fff 0 1.7px, transparent 2.3px), radial-gradient(circle, #d9f3ff 0 1.3px, transparent 2px), radial-gradient(circle, #fff 0 1.2px, transparent 2px); background-size: 151px 163px, 217px 207px, 283px 251px; background-position: 20px 15px, 91px 63px, 177px 109px; animation: holiday-drift 18s linear infinite; }
-@keyframes holiday-drift { to { background-position: 70px 178px, 31px 270px, 227px 360px; } }
-@media (prefers-reduced-motion: reduce) { .holiday-season body::after { animation: none; } }
+.holiday-banner { position: relative; z-index: 32; min-height: 78px; display: flex; justify-content: center; align-items: center; gap: clamp(14px, 3vw, 42px); padding: 11px 22px; color: #fff7df; background: radial-gradient(ellipse at 50% 0, rgba(227,195,109,.17), transparent 58%), linear-gradient(100deg, #0b2d26, #174b3c 48%, #0b2d26); border-bottom: 1px solid rgba(216,183,104,.78); box-shadow: 0 5px 20px rgba(8,33,27,.16); text-align: center; }
+.holiday-banner-copy { display: grid; justify-items: center; gap: 4px; max-width: 1040px; }
+.holiday-banner-title { color: #ffefbd; font-size: clamp(14px, 1.55vw, 19px); font-weight: 750; letter-spacing: .035em; line-height: 1.25; }
+.holiday-banner-message { color: rgba(255,255,255,.86); font-size: clamp(10px, 1vw, 12px); font-weight: 500; line-height: 1.45; }
+.holiday-sparkle { flex: 0 0 auto; color: #e3c36d; font-size: clamp(18px, 2.2vw, 27px); text-shadow: 0 0 15px rgba(255,231,157,.6); }
+.holiday-snowfall { position: fixed; z-index: 31; inset: 0; overflow: hidden; pointer-events: none; }
+.holiday-flake { position: absolute; top: var(--snow-top); left: var(--snow-left); width: var(--snow-size); height: var(--snow-size); border-radius: 50%; opacity: var(--snow-opacity); background: radial-gradient(circle at 35% 32%, #fff 0 35%, rgba(235,249,255,.92) 58%, rgba(213,239,250,.35) 78%, transparent 100%); box-shadow: 0 0 5px rgba(232,248,255,.55); animation: holiday-fall var(--snow-duration) var(--snow-delay) linear infinite; }
+.holiday-season body::after { content: ""; position: fixed; z-index: 31; inset: 0; pointer-events: none; opacity: .42; background-image: radial-gradient(circle, #fff 0 1.5px, transparent 2.2px), radial-gradient(circle, #d9f3ff 0 1.1px, transparent 1.8px), radial-gradient(circle, #fff 0 2.1px, transparent 3px), radial-gradient(circle, #eefaff 0 1.3px, transparent 2px), radial-gradient(circle, #fff 0 1px, transparent 1.7px); background-size: 79px 117px, 127px 151px, 183px 193px, 251px 259px, 337px 349px; background-position: 20px 15px, 91px 63px, 177px 109px, 43px 202px, 225px 279px; animation: holiday-drift 15s linear infinite; }
+@keyframes holiday-drift { to { background-position: 70px 160px, 31px 246px, 227px 330px, 183px 378px, 79px 440px; } }
+@keyframes holiday-fall { to { transform: translate3d(var(--snow-drift), 118vh, 0) rotate(260deg); } }
+@media (max-width: 640px) { .holiday-banner { min-height: 88px; gap: 10px; padding: 10px 12px; } .holiday-banner-message { max-width: 470px; font-size: 10px; } .holiday-sparkle { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .holiday-season body::after { animation: none; } .holiday-snowfall { display: none; } .holiday-flake { animation: none; } }
 body, button, a, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
