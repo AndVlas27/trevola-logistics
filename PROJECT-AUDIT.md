@@ -5,7 +5,7 @@
 - A revisão visual em produção detetou que a navegação ainda quebrava em larguras de 1092 px. O menu compacto foi alargado até 1200 px, mantendo o menu de desktop em ecrãs maiores e o menu móvel abaixo de 821 px.
 - Reforçada a decoração de Natal: neve mais densa com flocos de vários tamanhos, ornamento no hero, luzes animadas na grinalda e um segundo detalhe de luzes no rodapé. Os efeitos continuam decorativos, sem bloquear cliques, e respeitam a preferência de movimento reduzido.
 - TypeScript, Vite e pós-build concluíram sem erros. A compilação local gerou as 90 páginas localizadas e o sitemap indexável de 78 URLs.
-- A primeira publicação foi confirmada em produção e revelou que o breakpoint do menu precisava de mais largura. O ajuste do menu até 1200 px e a grinalda mais fina seguem numa publicação corretiva; a validação visual dessa segunda publicação está pendente.
+- A primeira publicação foi confirmada em produção e revelou que o breakpoint do menu precisava de mais largura. A publicação corretiva foi confirmada em produção: a nova folha de estilos está ativa, a grinalda ficou mais fina e o menu desktop mantém-se numa linha; em larguras de tablet até 1200 px aplica-se o menu compacto.
 
 ## Auditoria completa de seguimento — 5 de dezembro de 2026
 
