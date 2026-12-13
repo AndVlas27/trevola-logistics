@@ -59,7 +59,7 @@ if ((month === 10 && day >= 20) || month === 11 || (month === 0 && day <= 10)) {
   const snowfall = document.createElement('div')
   snowfall.className = 'holiday-snowfall'
   snowfall.setAttribute('aria-hidden', 'true')
-  const flakeCount = window.matchMedia('(max-width: 640px)').matches ? 34 : 58
+  const flakeCount = window.matchMedia('(max-width: 640px)').matches ? 52 : 96
   for (let index = 0; index < flakeCount; index += 1) {
     const flake = document.createElement('span')
     flake.className = 'holiday-flake'
@@ -70,6 +70,10 @@ if ((month === 10 && day >= 20) || month === 11 || (month === 0 && day <= 10)) {
     flake.style.setProperty('--snow-delay', `${-Math.random() * 22}s`)
     flake.style.setProperty('--snow-drift', `${-45 + Math.random() * 90}px`)
     flake.style.setProperty('--snow-opacity', `${0.35 + Math.random() * 0.6}`)
+    if (index % 11 === 0) {
+      flake.textContent = '❄'
+      flake.style.setProperty('--snow-glyph-size', `${13 + Math.random() * 9}px`)
+    }
     snowfall.append(flake)
   }
   document.body.prepend(snowfall)

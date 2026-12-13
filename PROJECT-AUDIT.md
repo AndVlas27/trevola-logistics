@@ -1,5 +1,12 @@
 # Revisão do website Trevola Logistics
 
+## Auditoria visual e reforço sazonal — 13 de dezembro de 2026
+
+- A revisão visual detetou que a navegação se apertava em ecrãs entre 821 e 1080 px, fazendo os rótulos quebrarem de linha. Foi acrescentado um menu compacto para este intervalo, mantendo o menu de desktop e o menu móvel existentes.
+- Reforçada a decoração de Natal: neve mais densa com flocos de vários tamanhos, ornamento no hero, luzes animadas na grinalda e um segundo detalhe de luzes no rodapé. Os efeitos continuam decorativos, sem bloquear cliques, e respeitam a preferência de movimento reduzido.
+- TypeScript, Vite e pós-build concluíram sem erros. A compilação local gerou as 90 páginas localizadas e o sitemap indexável de 78 URLs.
+- A validação visual final em produção após a publicação ainda é necessária para confirmar o menu no intervalo de tablet e a intensidade da decoração em desktop e telemóvel.
+
 ## Auditoria completa de seguimento — 5 de dezembro de 2026
 
 - Reauditados o código e a build de produção: 90 páginas localizadas em seis idiomas, 106 ficheiros HTML no total e 78 URLs indexáveis únicas no sitemap. Todas as URLs do sitemap têm ficheiro gerado; não foram encontrados campos SEO em falta, canonicals inconsistentes, links locais quebrados ou erros de JSON-LD.
