@@ -2,10 +2,10 @@
 
 ## Auditoria visual e reforço sazonal — 13 de dezembro de 2026
 
-- A revisão visual detetou que a navegação se apertava em ecrãs entre 821 e 1080 px, fazendo os rótulos quebrarem de linha. Foi acrescentado um menu compacto para este intervalo, mantendo o menu de desktop e o menu móvel existentes.
+- A revisão visual em produção detetou que a navegação ainda quebrava em larguras de 1092 px. O menu compacto foi alargado até 1200 px, mantendo o menu de desktop em ecrãs maiores e o menu móvel abaixo de 821 px.
 - Reforçada a decoração de Natal: neve mais densa com flocos de vários tamanhos, ornamento no hero, luzes animadas na grinalda e um segundo detalhe de luzes no rodapé. Os efeitos continuam decorativos, sem bloquear cliques, e respeitam a preferência de movimento reduzido.
 - TypeScript, Vite e pós-build concluíram sem erros. A compilação local gerou as 90 páginas localizadas e o sitemap indexável de 78 URLs.
-- A validação visual final em produção após a publicação ainda é necessária para confirmar o menu no intervalo de tablet e a intensidade da decoração em desktop e telemóvel.
+- A primeira publicação foi confirmada em produção e revelou que o breakpoint do menu precisava de mais largura. O ajuste do menu até 1200 px e a grinalda mais fina seguem numa publicação corretiva; a validação visual dessa segunda publicação está pendente.
 
 ## Auditoria completa de seguimento — 5 de dezembro de 2026
 
