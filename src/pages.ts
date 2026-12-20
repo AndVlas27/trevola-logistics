@@ -18,6 +18,9 @@ import contactImage from './assets/images/contact-coordinator-approved.jpg'
 import contactHeroImage from './assets/images/contact-communications-hero.jpg'
 import careersHeroImage from './assets/images/careers-team-hero.jpg'
 import newsHeroImage from './assets/images/news-logistics-editorial.jpg'
+import europeNetworkNewsImage from './assets/images/news-europe-network-2026.webp'
+import directPartnershipNewsImage from './assets/images/news-direct-partnerships-2026.webp'
+import holidayNewsImage from './assets/images/news-holiday-2027.webp'
 import fleetLineupImage from './assets/images/trevola-fleet-lineup-premium.jpg'
 import logo from './assets/logo/trevola-logo-production.png'
 import { siteCopy, type PageId } from './page-copy'
@@ -137,7 +140,47 @@ function mainContent() {
     return '<section class="detail-values section-pad"><div class="container legal-content"><div class="page-section-heading"><h2>' + legal.title + '</h2></div>' + legal.sections.map(section=>'<article><h3>' + section.title + '</h3><p>' + section.text + '</p></article>').join('') + '<p class="industry-note">' + legal.note + '</p></div></section>'
   }
   if (page==='careers') return '<section class="detail-values section-pad"><div class="container empty-state"><a class="button button-primary" href="mailto:info@trevolalogistics.com">' + copy.careers.button + '</a></div></section>'
-  if (page==='news') return ''
+  if (page==='news') {
+    if (locale !== 'pt') return ''
+    const articles = [
+      {
+        date: '2026-12-10', dateLabel: '10 de dezembro de 2026', category: 'Rede europeia',
+        title: 'Uma rede que abre caminho por toda a Europa',
+        lead: 'De Portugal ao coração do continente, cada rota aproxima empresas, pessoas e novas oportunidades.',
+        paragraphs: [
+          'Há viagens que começam muito antes de o motor arrancar: começam numa conversa, numa necessidade e na confiança de que a carga chegará ao destino certo. A Trevola continua a alargar a sua rede de coordenação e a ligar Portugal a destinos por toda a Europa, desenhando percursos à medida de cada expedição.',
+          'Imaginamos uma linha que parte de Portugal, atravessa montanhas e planícies e se transforma em muitas estradas possíveis. Em cada etapa, planeamento atento, comunicação próxima e uma solução adequada à carga. Porque uma rede europeia ganha força quando cada caminho liga pessoas.'
+        ],
+        image: europeNetworkNewsImage,
+        alt: 'Camião de transporte numa estrada europeia ao entardecer, com montanhas ao fundo'
+      },
+      {
+        date: '2026-12-15', dateLabel: '15 de dezembro de 2026', category: 'Parcerias diretas',
+        title: 'Mais perto de quem produz, carga a carga',
+        lead: 'A Trevola procura novas parcerias com fábricas e clientes diretos para criar ligações de transporte construídas em conjunto.',
+        paragraphs: [
+          'Uma fábrica tem o seu próprio ritmo. Uma linha de produção não espera, e cada entrega faz parte de uma história maior. É por isso que a Trevola continua à procura de relações diretas com fabricantes e empresas: para ouvir de perto, compreender cada operação e encontrar a forma certa de pôr a carga em movimento.',
+          'A nossa história começa à volta de uma mesa, com um mapa aberto e ideias partilhadas. Depois, transforma-se num plano claro, numa comunicação simples e numa viagem acompanhada. Procuramos clientes que valorizem uma parceria próxima, consistente e preparada para crescer com o seu negócio.'
+        ],
+        image: directPartnershipNewsImage,
+        alt: 'Profissionais de logística e de uma fábrica a conversar junto de uma zona de expedição'
+      },
+      {
+        date: '2026-12-20', dateLabel: '20 de dezembro de 2026', category: 'Boas Festas',
+        title: 'Boas Festas e caminhos abertos para 2027',
+        lead: 'Aos nossos clientes, parceiros e a todos os que confiaram as suas cargas à Trevola: obrigado por fazerem parte do nosso caminho.',
+        paragraphs: [
+          'Nesta época de encontros e gratidão, lembramos cada desafio partilhado, cada entrega planeada em conjunto e cada estrada que nos aproximou. Desejamos que o Natal traga serenidade à sua casa e que o Ano Novo abra espaço a novos projetos, boas notícias e motivos para celebrar.',
+          'Em 2027, que não faltem cargas com destino certo, portas abertas, rotas seguras e caminhos cheios de oportunidades. Continuaremos ao seu lado, com atenção ao que importa e vontade de chegar mais longe. Boas Festas — e um novo ano próspero, leve e repleto de boas viagens!'
+        ],
+        image: holidayNewsImage,
+        alt: 'Camião num terminal iluminado com luzes festivas numa noite de inverno'
+      }
+    ]
+    const todayInPortugal = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+    const visibleArticles = articles.filter(article => article.date <= todayInPortugal)
+    return '<section class="news-section section-pad" aria-labelledby="news-section-title"><div class="container"><div class="news-intro"><span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Histórias de caminho</span><h2 id="news-section-title">Novidades que <em>nos aproximam</em></h2><p>Acompanhe as ideias, as parcerias e os votos que fazem parte do percurso da Trevola Logistics.</p></div><div class="news-grid">' + visibleArticles.map((article,index)=>'<article class="news-card" style="--news-delay:'+(index*90)+'ms"><figure class="news-card-image"><img src="'+article.image+'" alt="'+article.alt+'" width="1536" height="1024" loading="lazy" decoding="async"><span>'+article.category+'</span></figure><div class="news-card-copy"><time datetime="'+article.date+'">'+article.dateLabel+'</time><h3>'+article.title+'</h3><p class="news-card-lead">'+article.lead+'</p>'+article.paragraphs.map(paragraph=>'<p>'+paragraph+'</p>').join('')+'</div></article>').join('')+'</div><p class="news-note">Os detalhes e a disponibilidade de cada transporte são confirmados caso a caso com a nossa equipa.</p></div></section>'
+  }
   const data=copy.pages[page]
   if (!data) return '<section class="detail-values section-pad"><div class="container empty-state"><h2>' + copy.seo[page][0] + '</h2><p>' + copy.seo[page][1] + '</p></div></section>'
   const h=data.heading || [data.hero[0],data.hero[1],data.hero[2]]
