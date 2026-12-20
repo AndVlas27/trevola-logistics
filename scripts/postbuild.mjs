@@ -26,10 +26,10 @@ const logoAsset = builtAssets.find(file => file.startsWith('trevola-logo-product
 const base = 'https://www.trevolalogistics.com'
 const langs = ['en', 'pt', 'fr', 'de', 'ru', 'uk']
 const pages = ['home', 'about-us', 'services', 'trucks', 'vans', 'minitrucks', 'fleet', 'industries', 'request-a-quote', 'contact', 'privacy-policy', 'cookies', 'terms', 'careers', 'news']
-// Empty editorial pages remain available to visitors but are not useful search
-// landing pages until they contain real vacancies or published articles.
+// Unpublished career and translated news pages remain available to visitors but
+// stay out of search until they contain relevant language-specific content.
 const noindexPages = new Set(['careers', 'news'])
-const sitemapPages = pages.filter(page => !noindexPages.has(page))
+const sitemapPages = pages.filter(page => !noindexPages.has(page) || page === 'news')
 const nav = {
   en: { home:'Home', 'about-us':'About Us', services:'Services', trucks:'Trucks', vans:'Express Vans', minitrucks:'Minitrucks', fleet:'Fleet', industries:'Industries', 'request-a-quote':'Request a Quote', contact:'Contact', 'privacy-policy':'Privacy Policy', cookies:'Cookie Policy', terms:'Terms & Conditions', careers:'Careers', news:'News' },
   pt: { home:'Início', 'about-us':'Sobre nós', services:'Serviços', trucks:'Camiões', vans:'Carrinhas expresso', minitrucks:'Minitir', fleet:'Rede de transporte', industries:'Setores', 'request-a-quote':'Pedir orçamento', contact:'Contactos', 'privacy-policy':'Política de Privacidade', cookies:'Política de Cookies', terms:'Termos e Condições', careers:'Carreiras', news:'Notícias' },
@@ -84,8 +84,8 @@ for (const page of pages) {
     const title = seoMeta[lang][page]?.[0] || (page === 'home' ? 'Trevola Logistics | ' + nav[lang].home : nav[lang][page] + ' | Trevola Logistics')
     const pageDescription = seoMeta[lang][page]?.[1] || vehicleDescriptions[lang]?.[page] || descriptions[lang]
     const canonical = base + pathFor(lang, page)
-    const alternates = langs.map(code => '<link rel="alternate" hreflang="' + localeTag[code] + '" href="' + base + pathFor(code,page) + '">').join('\n  ')
-      + '\n  <link rel="alternate" hreflang="x-default" href="' + base + pathFor('en',page) + '">'
+    const alternates = page === 'news' ? '' : langs.map(code => '<link rel="alternate" hreflang="' + localeTag[code] + '" href="' + base + pathFor(code,page) + '">').join('\n  ')
+      + (page === 'news' ? '' : '\n  <link rel="alternate" hreflang="x-default" href="' + base + pathFor('en',page) + '">')
     html = html.replace(/<html lang="[^"]*">/, '<html lang="' + localeTag[lang] + '">')
     html = setBodyLocale(html, lang)
     html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + escape(title) + '</title>')
@@ -97,7 +97,7 @@ for (const page of pages) {
       .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, '<meta property="og:description" content="' + escape(pageDescription) + '">')
       .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, '<meta name="twitter:title" content="' + escape(title) + '">')
       .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, '<meta name="twitter:description" content="' + escape(pageDescription) + '">')
-    if (noindexPages.has(page)) {
+    if (noindexPages.has(page) && !(page === 'news' && lang === 'pt')) {
       html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow">')
     }
     const structuredData = [
@@ -154,8 +154,8 @@ for (const page of pages) {
 }
 
 const priorities = { home:'1.0', 'request-a-quote':'0.9', services:'0.8', contact:'0.8', industries:'0.7', 'about-us':'0.7', fleet:'0.6' }
-const urls = sitemapPages.flatMap(page=>langs.map(lang=>{
-  const alternates = langs.map(code=>'<xhtml:link rel="alternate" hreflang="' + localeTag[code] + '" href="' + base + pathFor(code,page) + '"/>').join('')
+const urls = sitemapPages.flatMap(page=>(page === 'news' ? ['pt'] : langs).map(lang=>{
+  const alternates = page === 'news' ? '' : langs.map(code=>'<xhtml:link rel="alternate" hreflang="' + localeTag[code] + '" href="' + base + pathFor(code,page) + '"/>').join('')
   return '<url><loc>' + base + pathFor(lang,page) + '</loc>' + alternates + '<changefreq>monthly</changefreq><priority>' + (priorities[page] || '0.4') + '</priority></url>'
 })).join('\n')
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + '\n</urlset>\n'
